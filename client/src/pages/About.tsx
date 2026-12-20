@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FyroLogo from "@/components/FyroLogo";
+import OfferNote from "@/components/OfferNote";
 
 const INDUSTRIES = [
   "Government Contracting",
@@ -58,7 +59,7 @@ const FAQS = [
   },
   {
     q: "How do I get started?",
-    a: "Book a free 15-minute demo. We'll walk through your operation, identify the highest-leverage AI opportunities, and tell you exactly what we'd build — no commitment required.",
+    a: "Book a demo call. We'll walk through your operation, identify the highest-leverage AI opportunities, and tell you exactly what we'd build. We're offering 10 hours of free work going into 2027.",
   },
 ];
 
@@ -144,6 +145,7 @@ export default function About() {
                 Meet the founder
               </Link>
             </div>
+            <OfferNote />
           </div>
 
           {/* Founder up front, per the owner: a buyer meets the person building their systems. */}
@@ -426,8 +428,9 @@ export default function About() {
               what we&rsquo;d build and what it would do for your business.
             </p>
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              Pick a time
+              Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import { ArrowLeft, CheckCircle2, Clock, Pause, Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const STATIONS = [
   {
@@ -303,9 +304,12 @@ export default function RFPAgent() {
                 We build this for government contractors and service firms. Book a call to see what it looks like for your operation.
               </h3>
             </div>
-            <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>
-              Book a free demo
-            </Link>
+            <div>
+              <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}>
+                Book a free demo
+              </Link>
+              <OfferNote />
+            </div>
           </div>
         </div>
       </section>

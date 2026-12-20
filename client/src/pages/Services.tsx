@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 export default function Services() {
   useEffect(() => {
@@ -171,6 +172,7 @@ export default function Services() {
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
               Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>
@@ -368,6 +370,7 @@ export default function Services() {
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
               Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

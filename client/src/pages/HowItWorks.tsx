@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const STEPS = [
   {
@@ -119,6 +120,7 @@ export default function HowItWorks() {
               See what we build
             </Link>
           </div>
+          <OfferNote />
         </div>
       </section>
 
@@ -151,7 +153,7 @@ export default function HowItWorks() {
                       fontFamily: "var(--fyro-font)",
                       fontSize: "3rem",
                       fontWeight: 500,
-                      color: "var(--fyro-border)",
+                      color: "var(--fyro-accent-text)",
                       lineHeight: 1,
                     }}
                   >
@@ -306,6 +308,7 @@ export default function HowItWorks() {
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
               Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

@@ -172,6 +172,7 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
   :focus-visible {
     outline: 2px solid var(--fyro-orange);
@@ -333,6 +334,71 @@
     width: 100%;
     height: 1px;
     background: var(--fyro-border);
+  }
+
+  .fy-skip {
+    position: absolute;
+    left: 12px;
+    top: -48px;
+    z-index: 200;
+    background: var(--fyro-orange);
+    color: var(--fyro-on-accent);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .fy-skip:focus {
+    top: 12px;
+  }
+
+  .fy-btn-lg { font-size: 17px; padding: 15px 26px; }
+
+  .fy-demo-cta { display: grid; gap: 12px; }
+  .fy-demo-cta-center { justify-items: center; text-align: center; }
+  .fy-demo-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .fy-demo-cta-center .fy-demo-cta-actions { justify-content: center; }
+  .fy-demo-offer {
+    margin: 0;
+    max-width: 36em;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--fyro-gray-mid);
+  }
+  .fy-demo-cta-dark .fy-demo-offer { color: #C9CED6; }
+  .fy-demo-cta-dark .fyro-btn-outline {
+    border-color: rgba(255,255,255,.28);
+    color: #fff;
+  }
+  .fy-demo-cta-dark .fyro-btn-outline:hover {
+    border-color: rgba(255,255,255,.6);
+    background: rgba(255,255,255,.04);
+  }
+
+  .fy-faq { display: grid; border-top: 1px solid var(--fyro-border); }
+  .fy-faq-item { border-bottom: 1px solid var(--fyro-border); }
+  .fy-faq-item h3 { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: 0; }
+  .fy-faq-item button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    text-align: left;
+    color: var(--fyro-near-black);
+    font-family: var(--fyro-font);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .fy-faq-item p {
+    margin: 0 0 20px;
+    max-width: 46em;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fyro-gray-mid);
   }
 
   /* Sections no longer animate in on scroll: content is simply there.

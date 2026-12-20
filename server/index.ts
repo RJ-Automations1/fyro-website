@@ -71,8 +71,14 @@ export async function getAvailability(date: string): Promise<AvailabilityResult>
     throw new BookingError(400, "Invalid date. Use YYYY-MM-DD format.");
   }
   if (!calendarConfigured()) {
-    throw new BookingError(500, "Calendar not configured.");
+    throw new BookingError(
+      503,
+      "Online booking isn't available right now. Email rj@fyroagents.com and we'll set up a time.",
+    );
   }
+
+  const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+  if (weekday === 0 || weekday === 6) return { date, slots: [] };
 
   const slots = generateSlotTimes(date, offsetHours(date));
   if (slots.length === 0) return { date, slots: [] };
@@ -89,7 +95,7 @@ export async function getAvailability(date: string): Promise<AvailabilityResult>
     });
     if (!gcalRes.ok) {
       console.error("[availability] Calendar API error", await gcalRes.text());
-      throw new BookingError(502, "Calendar API error.");
+      throw new BookingError(502, "We couldn't load open times. Please try again, or email rj@fyroagents.com.");
     }
     const gcalData = (await gcalRes.json()) as {
       calendars: Record<string, { busy: { start: string; end: string }[] }>;
@@ -111,7 +117,8 @@ export async function getAvailability(date: string): Promise<AvailabilityResult>
         const be = new Date(b.end).getTime();
         return s < be && e > bs;
       });
-      return { label: slot.label, startISO: slot.startISO, available: !isBusy };
+      const inFuture = s > Date.now();
+      return { label: slot.label, startISO: slot.startISO, available: inFuture && !isBusy };
     }),
   };
 }
@@ -147,7 +154,10 @@ export async function createBooking(input: BookingInput): Promise<BookingResult>
     throw new BookingError(400, "Missing required fields: name, email, slotStartISO");
   }
   if (!calendarConfigured()) {
-    throw new BookingError(500, "Calendar not configured.");
+    throw new BookingError(
+      503,
+      "Online booking isn't available right now. Email rj@fyroagents.com and we'll set up a time.",
+    );
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new BookingError(400, "Invalid email address.");
@@ -170,6 +180,12 @@ export async function createBooking(input: BookingInput): Promise<BookingResult>
   );
   if (!matched) {
     throw new BookingError(400, "Please pick one of the available time slots (9 AM–5 PM ET).");
+  }
+
+  const availability = await getAvailability(date);
+  const open = availability.slots.find((s) => new Date(s.startISO).getTime() === startMs);
+  if (!open?.available) {
+    throw new BookingError(409, "That time was just taken. Please pick another slot.");
   }
 
   const label = input.slotLabel || matched.label;
@@ -273,7 +289,7 @@ async function startServer() {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string) : undefined);
     try {
-      await createBooking({
+      const result = await createBooking({
         name: str("name"),
         email: str("email"),
         phone: str("phone"),
@@ -287,7 +303,12 @@ async function startServer() {
       });
       res.json({
         success: true,
-        message: "Booking confirmed. You'll receive a calendar invite shortly.",
+        invited: result.invited,
+        date: result.date,
+        label: result.label,
+        message: result.invited
+          ? "Booking confirmed. You'll receive a calendar invite shortly."
+          : "Booking confirmed. RJ will follow up by email with the details.",
       });
     } catch (err) {
       sendBookingError(res, err);
@@ -311,9 +332,9 @@ async function startServer() {
     res.sendFile(path.join(staticPath, "index.html"));
   });
 
-  const port = process.env.PORT || 3000;
-  server.listen(port, () => {
-    console.log(`Fyro site running on http://localhost:${port}/`);
+  const port = Number(process.env.PORT) || 3000;
+  server.listen(port, "0.0.0.0", () => {
+    console.log(`Fyro site running on http://0.0.0.0:${port}/`);
   });
 }
 

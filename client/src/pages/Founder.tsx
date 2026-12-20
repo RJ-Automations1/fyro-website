@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const CREDENTIALS = [
   { place: "IBM New York", sub: "Featured speaker" },
@@ -121,6 +122,7 @@ export default function Founder() {
                   Fyro on LinkedIn <ArrowUpRight size={14} />
                 </a>
               </div>
+              <OfferNote />
             </div>
           </div>
         </div>

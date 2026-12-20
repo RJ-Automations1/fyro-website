@@ -74,6 +74,9 @@ export default function Navbar() {
             <Link href="/contact" className="fyro-btn-primary" style={{ marginTop: 20 }}>
               Book a free demo
             </Link>
+            <p style={{ marginTop: 12, fontSize: 14, lineHeight: 1.45, color: "#C9CED6" }}>
+              Book a demo call. We're offering 10 hours of free work going into 2027.
+            </p>
           </div>
         )}
       </header>
@@ -93,7 +96,7 @@ export default function Navbar() {
         .fy-nav-links a:hover, .fy-nav-links a[aria-current] { color: #fff; }
         .fy-nav-cta .fyro-btn-primary { font-size: 15px; padding: 10px 18px; }
         .fy-nav-toggle { display: none; background: none; border: none; color: #fff; padding: 6px; }
-        .fy-nav-sheet { display: flex; flex-direction: column; padding: 8px 24px 28px; background: rgba(10,11,14,0.98); border-top: 1px solid rgba(255,255,255,0.08); }
+        .fy-nav-sheet { display: flex; flex-direction: column; padding: 8px 24px 28px; background: rgba(10,11,14,0.98); border-top: 1px solid rgba(255,255,255,0.08); min-height: calc(100dvh - 64px); }
         .fy-nav-sheet a:not(.fyro-btn-primary) { padding: 16px 0; font-size: 18px; font-weight: 500; color: #F4F5F7; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
         @media (max-width: 860px) {
           .fy-nav-links, .fy-nav-cta { display: none; }

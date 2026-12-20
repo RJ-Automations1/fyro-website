@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 import SystemGraphic from "@/components/SystemGraphic";
 import { WORK, LIVE_COUNT, type WorkItem } from "@/data/work";
 
@@ -243,6 +244,7 @@ export default function Building() {
           <Link href="/contact" className="fyro-btn-primary">
             Book a free demo
           </Link>
+          <OfferNote />
         </div>
       </section>
 

@@ -20,7 +20,7 @@ export function openChat(message?: string) {
 }
 
 const GREETING =
-  "Hi! I'm Fyro's AI assistant. Want to see how an AI agent could work in your business? I can answer questions or book you a free demo in under a minute.";
+  "Hi! I'm Fyro's AI assistant. I can answer questions or book you a free demo. We're offering 10 hours of free work going into 2027.";
 const QUICK_REPLIES = [
   "Book a free demo",
   "What do you build?",
@@ -120,8 +120,10 @@ export default function ChatWidget() {
   }, [messages, sending, open]);
 
   // Teaser bubble after ~8s, once per session, only if the chat hasn't been used.
+  // Skip it on the booking page so it never covers the calendar.
   useEffect(() => {
     if (sessionFlag(TEASER_KEY) || messagesRef.current.length > 0) return;
+    if (window.location.pathname === "/contact") return;
     const t = window.setTimeout(() => {
       setTeaser(true);
       sessionFlag(TEASER_KEY, true);
@@ -477,7 +479,7 @@ const CSS = `
 @media (max-width: 479px) {
   .fyro-chat-launcher { right: 16px; bottom: 16px; width: 54px; height: 54px; }
   .fyro-chat-launcher.is-open { display: none; }
-  .fyro-chat-teaser { right: 80px; bottom: 24px; max-width: calc(100vw - 96px); }
+  .fyro-chat-teaser { right: 16px; left: 16px; bottom: 82px; max-width: none; }
   .fyro-chat-panel {
     left: 16px; right: 16px; bottom: 16px; top: 16px;
     width: auto; height: auto; max-height: none;

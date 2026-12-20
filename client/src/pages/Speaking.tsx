@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const ENGAGEMENTS = [
   {
@@ -297,8 +298,9 @@ export default function Speaking() {
               panels, workshops, and corporate events.
             </p>
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              Get in touch
+              Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

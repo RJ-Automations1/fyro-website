@@ -43,7 +43,7 @@ export default function Footer() {
           <Link href="/" aria-label="Fyro home">
             <FyroLogo variant="lockup" height={84} />
           </Link>
-          <p>Custom AI agents, CRMs, and workflows for service companies and government contractors.</p>
+          <p>Fyro Agents builds custom AI agents, CRMs, and workflows for service companies and government contractors.</p>
         </div>
 
         {COLUMNS.map((col) => (
@@ -67,7 +67,7 @@ export default function Footer() {
       </div>
 
       <div className="fy-footer-legal">
-        <p>&copy; {new Date().getFullYear()} Fyro AI Consulting. All rights reserved. · <Link href="/privacy">Privacy</Link></p>
+        <p>&copy; {new Date().getFullYear()} Fyro Agents. All rights reserved. · <Link href="/privacy">Privacy</Link></p>
       </div>
 
       <style>{`
