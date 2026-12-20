@@ -378,7 +378,7 @@ export default function Contact() {
       <Navbar />
 
       <section style={{ paddingTop: 0, background: "var(--fyro-bg)" }}>
-        <div style={{ ...sectionStyle, padding: "5rem 2.5rem 3rem" }}>
+        <div style={{ ...sectionStyle, padding: "4.5rem 2.5rem 2.5rem", textAlign: "center" }}>
           <h1
             style={{
               fontFamily: "var(--fyro-font)",
@@ -388,7 +388,7 @@ export default function Contact() {
               letterSpacing: "-0.03em",
               lineHeight: 1.05,
               maxWidth: 720,
-              marginBottom: "1.25rem",
+              margin: "0 auto 1.25rem",
             }}
           >
             Book a demo call.
@@ -400,13 +400,13 @@ export default function Contact() {
               color: "var(--fyro-gray-mid)",
               lineHeight: 1.7,
               maxWidth: 560,
-              marginBottom: "1rem",
+              margin: "0 auto 1rem",
             }}
           >
             Pick a time, fill in a few details, and the call goes on our calendar.
             Fifteen minutes, built around your business.
           </p>
-          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1.05rem", color: "var(--fyro-accent-text)", maxWidth: 560 }}>
+          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1.05rem", color: "var(--fyro-accent-text)", maxWidth: 560, margin: "0 auto" }}>
             {DEMO_OFFER}
           </p>
         </div>

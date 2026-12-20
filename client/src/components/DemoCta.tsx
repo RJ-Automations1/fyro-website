@@ -4,7 +4,7 @@ import { openChat } from "@/lib/chat";
 
 type DemoCtaProps = {
   primaryLabel?: string;
-  secondary?: "chat" | "none";
+  secondary?: "chat" | "how" | "none";
   secondaryLabel?: string;
   align?: "start" | "center";
   tone?: "dark" | "light";
@@ -27,6 +27,11 @@ export default function DemoCta({
           <button type="button" onClick={() => openChat()} className="fyro-btn-outline fy-btn-lg">
             {secondaryLabel}
           </button>
+        )}
+        {secondary === "how" && (
+          <Link href="/how-it-works" className="fyro-btn-outline fy-btn-lg">
+            See how it works
+          </Link>
         )}
       </div>
       <p className="fy-demo-offer">{DEMO_OFFER}</p>
