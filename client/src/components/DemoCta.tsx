@@ -15,7 +15,7 @@ export default function DemoCta({
   secondary = "none",
   secondaryLabel = "Chat with our AI agent",
   align = "start",
-  tone = "dark",
+  tone = "light",
 }: DemoCtaProps) {
   return (
     <div className={`fy-demo-cta fy-demo-cta-${align} fy-demo-cta-${tone}`}>

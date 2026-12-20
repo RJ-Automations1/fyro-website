@@ -146,7 +146,7 @@ export default function RFPAgent() {
       <Navbar />
 
       {/* HEADER */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "4rem 2.5rem 2rem" }}>
           <Link href="/services" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontFamily: "var(--fyro-font)", fontSize: "0.85rem", letterSpacing: "0", color: "var(--fyro-gray-mid)", textDecoration: "none", marginBottom: "2.5rem", transition: "color 0.18s ease" }}
             onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "var(--fyro-near-black)")}
@@ -219,7 +219,7 @@ export default function RFPAgent() {
               )}
               <div style={{ background: "var(--fyro-panel)", borderRadius: "8px", padding: "1rem 1.25rem", display: "flex", alignItems: "flex-start", gap: "0.6rem", marginBottom: "2.5rem" }}>
                 <CheckCircle2 size={14} style={{ color: "var(--fyro-accent-text)", flexShrink: 0, marginTop: "0.1rem" }} />
-                <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.6 }}>{station.highlight}</span>
+                <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", color: "var(--fyro-gray-dark)", lineHeight: 1.6 }}>{station.highlight}</span>
               </div>
               <div style={{ display: "flex", gap: "0.75rem" }}>
                 <button onClick={() => handleGoTo((activeIdx - 1 + STATIONS.length) % STATIONS.length)}

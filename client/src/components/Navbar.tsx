@@ -1,9 +1,3 @@
-/*
- * FYRO NAVBAR
- * Graphite bar that turns translucent with a hairline once the page scrolls.
- * Logo left, links centre, one primary action right. Always dark, so it keeps
- * its own tokens even when it sits over a light section.
- */
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
@@ -18,25 +12,17 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => setMenuOpen(false), [location]);
 
   return (
     <>
-      <header className={`fy-nav${scrolled || menuOpen ? " is-scrolled" : ""}`}>
+      <header className="fy-nav">
         <div className="fy-nav-inner">
           <Link href="/" className="fy-nav-logo" aria-label="Fyro home">
-            <FyroLogo variant="nav" height={26} />
+            <FyroLogo variant="nav" theme="light" height={28} />
           </Link>
 
           <nav className="fy-nav-links" aria-label="Main">
@@ -74,7 +60,7 @@ export default function Navbar() {
             <Link href="/contact" className="fyro-btn-primary" style={{ marginTop: 20 }}>
               Book a free demo
             </Link>
-            <p style={{ marginTop: 12, fontSize: 14, lineHeight: 1.45, color: "#C9CED6" }}>
+            <p style={{ marginTop: 12, fontSize: 15, lineHeight: 1.45, color: "var(--fyro-gray-mid)" }}>
               Book a demo call. We're offering 10 hours of free work going into 2027.
             </p>
           </div>
@@ -83,21 +69,18 @@ export default function Navbar() {
 
       <style>{`
         .fy-nav {
-          --fyro-near-black: #F4F5F7; --fyro-gray-dark: #D5D8DE; --fyro-border: #262A32;
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          background: rgba(7,8,10,0.6); border-bottom: 1px solid transparent;
-          transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+          position: sticky; top: 0; z-index: 100;
+          background: #fff; border-bottom: 1px solid var(--fyro-border);
         }
-        .fy-nav.is-scrolled { background: rgba(10,11,14,0.86); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom-color: rgba(255,255,255,0.08); }
-        .fy-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .fy-nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
         .fy-nav-logo { display: flex; align-items: center; }
-        .fy-nav-links { display: flex; align-items: center; gap: 32px; }
-        .fy-nav-links a { font-size: 15px; font-weight: 500; color: #B9BFC8; text-decoration: none; transition: color .15s; }
-        .fy-nav-links a:hover, .fy-nav-links a[aria-current] { color: #fff; }
-        .fy-nav-cta .fyro-btn-primary { font-size: 15px; padding: 10px 18px; }
-        .fy-nav-toggle { display: none; background: none; border: none; color: #fff; padding: 6px; }
-        .fy-nav-sheet { display: flex; flex-direction: column; padding: 8px 24px 28px; background: rgba(10,11,14,0.98); border-top: 1px solid rgba(255,255,255,0.08); min-height: calc(100dvh - 64px); }
-        .fy-nav-sheet a:not(.fyro-btn-primary) { padding: 16px 0; font-size: 18px; font-weight: 500; color: #F4F5F7; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .fy-nav-links { display: flex; align-items: center; gap: 28px; }
+        .fy-nav-links a { font-size: 16px; font-weight: 600; color: var(--fyro-gray-dark); text-decoration: none; }
+        .fy-nav-links a:hover, .fy-nav-links a[aria-current] { color: var(--fyro-near-black); }
+        .fy-nav-cta .fyro-btn-primary { font-size: 15px; padding: 10px 16px; }
+        .fy-nav-toggle { display: none; background: none; border: none; color: var(--fyro-near-black); padding: 6px; }
+        .fy-nav-sheet { display: flex; flex-direction: column; padding: 8px 24px 28px; background: #fff; border-top: 1px solid var(--fyro-border); min-height: calc(100dvh - 64px); }
+        .fy-nav-sheet a:not(.fyro-btn-primary) { padding: 16px 0; font-size: 18px; font-weight: 600; color: var(--fyro-near-black); text-decoration: none; border-bottom: 1px solid var(--fyro-border); }
         @media (max-width: 860px) {
           .fy-nav-links, .fy-nav-cta { display: none; }
           .fy-nav-toggle { display: inline-flex; }

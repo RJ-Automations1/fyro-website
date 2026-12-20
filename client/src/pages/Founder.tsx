@@ -68,7 +68,7 @@ export default function Founder() {
       <Navbar />
 
       {/* ── FOUNDER HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg-section)", borderBottom: "1px solid var(--fyro-border)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg-section)", borderBottom: "1px solid var(--fyro-border)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div id="founder-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
             <div style={{ overflow: "hidden", maxHeight: 640 }}>

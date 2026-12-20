@@ -5,11 +5,8 @@
 
 /*
  * FYRO DESIGN SYSTEM
- * Graphite dark surfaces alternating with cool light surfaces (.surface-light),
- * one brand orange from the logo, used sparingly for action and agent activity.
- * Type: Archivo throughout — headlines in its semi-expanded width to echo the
- * wide FYRO wordmark, body at normal width. DM Mono only inside agent consoles.
- * Motion is reserved for the hero's agent network; sections do not animate in.
+ * Light corporate ground, charcoal type, and the logo orange reserved for
+ * primary actions. Headlines use Source Serif 4; body copy uses Source Sans 3.
  */
 
 @theme inline {
@@ -54,60 +51,51 @@
 :root {
   --radius: 0.375rem;
 
-  /* ── FYRO BRAND ─────────────────────────────────────────────────────────
-     Dark-first, because the brand orange requires it. #F87904 on the old cream
-     ground measured 2.48:1 — below even the 3:1 floor for large text and UI.
-     On #0A0A0A the same orange is 7.29:1. The logo was drawn for a dark ground
-     and the palette follows it rather than fighting it.
+  --fyro-orange: #F87904;
+  --fyro-orange-bright: #E06C00;
+  --fyro-orange-deep: #A94903;
+  --fyro-accent-text: #9A4500;
+  --fyro-on-accent: #1B1F27;
 
-     Token NAMES are unchanged from the light theme on purpose: every existing
-     var(--fyro-near-black) usage means "primary text colour", so flipping the
-     values here re-themes those call sites correctly with no edit.          */
-
-  --fyro-orange: #F87904;        /* brand accent — sampled from the logo */
-  --fyro-orange-bright: #FF8A1F; /* hover / active */
-  --fyro-orange-deep: #A94903;   /* the logo gradient's shadow */
-  --fyro-accent-text: #FF9A3D;   /* orange used AS TEXT; flips darker on light surfaces */
-  --fyro-on-accent: #0C0D10;     /* text on an orange fill: dark reads crisper than white */
-
-  --fyro-black: #07080A;
-  --fyro-bg: #0C0D10;            /* graphite ground, cool so the orange reads warm */
-  --fyro-bg-section: #121419;    /* alternating band */
-  --fyro-panel: #171A20;         /* cards */
-  --fyro-border: #262A32;
+  --fyro-black: #1B1F27;
+  --fyro-bg: #FFFFFF;
+  --fyro-bg-section: #F5F7F9;
+  --fyro-panel: #FFFFFF;
+  --fyro-border: #E2E6EC;
 
   --fyro-white: #FFFFFF;
-  --fyro-near-black: #F4F5F7;    /* role: primary heading/text */
-  --fyro-gray-dark: #D5D8DE;     /* role: strong body */
-  --fyro-gray-mid: #A3A9B3;      /* role: secondary body */
-  --fyro-gray-light: #767D88;    /* role: faint / captions */
+  --fyro-near-black: #1B1F27;
+  --fyro-gray-dark: #2C3340;
+  --fyro-gray-mid: #4E5663;
+  --fyro-gray-light: #6B7380;
 
-  --fyro-font: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --fyro-mono: 'DM Mono', ui-monospace, monospace; /* agent console readouts only */
+  --fyro-font: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --fyro-display: 'Source Serif 4', 'Source Sans 3', Georgia, serif;
+  --fyro-mono: ui-monospace, monospace;
   /* Legacy aliases so any missed call site lands on brand rather than a stale
      red. Prefer --fyro-orange in new code. */
   --fyro-red: var(--fyro-orange);
   --fyro-red-dark: var(--fyro-orange-bright);
 
   /* Tailwind / shadcn mappings — dark */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.96 0.002 90);
-  --card: oklch(0.19 0.004 285);
-  --card-foreground: oklch(0.96 0.002 90);
-  --popover: oklch(0.19 0.004 285);
-  --popover-foreground: oklch(0.96 0.002 90);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.01 260);
   --primary: oklch(0.70 0.19 45);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.24 0.004 285);
-  --secondary-foreground: oklch(0.96 0.002 90);
-  --muted: oklch(0.24 0.004 285);
-  --muted-foreground: oklch(0.68 0.008 90);
-  --accent: oklch(0.24 0.004 285);
-  --accent-foreground: oklch(0.96 0.002 90);
-  --destructive: oklch(0.62 0.22 25);
+  --primary-foreground: oklch(0.24 0.01 260);
+  --secondary: oklch(0.97 0.004 260);
+  --secondary-foreground: oklch(0.24 0.01 260);
+  --muted: oklch(0.97 0.004 260);
+  --muted-foreground: oklch(0.45 0.01 260);
+  --accent: oklch(0.97 0.004 260);
+  --accent-foreground: oklch(0.24 0.01 260);
+  --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.27 0.004 285);
-  --input: oklch(0.27 0.004 285);
+  --border: oklch(0.92 0.006 260);
+  --input: oklch(0.92 0.006 260);
   --ring: oklch(0.70 0.19 45);
   --chart-1: oklch(0.70 0.19 45);
   --chart-2: oklch(0.62 0.16 45);
@@ -127,15 +115,6 @@
 /* Light surface: re-points the same role tokens, so any section (and any
    component inside it that uses the tokens) flips to the light palette. */
 .surface-light {
-  --fyro-bg: #F3F4F7;
-  --fyro-bg-section: #E9ECF1;
-  --fyro-panel: #FFFFFF;
-  --fyro-border: #D9DDE4;
-  --fyro-near-black: #111318;
-  --fyro-gray-dark: #2B3039;
-  --fyro-gray-mid: #535A66;
-  --fyro-gray-light: #717884;
-  --fyro-accent-text: #A84C00;
   background-color: var(--fyro-bg);
   color: var(--fyro-near-black);
 }
@@ -168,8 +147,8 @@
     background-color: var(--fyro-bg);
     color: var(--fyro-near-black);
     font-family: var(--fyro-font);
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -187,12 +166,11 @@
     cursor: pointer;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--fyro-font);
-    font-stretch: 112%;
-    font-weight: 700;
+    font-family: var(--fyro-display) !important;
+    font-weight: 600;
     color: var(--fyro-near-black);
     letter-spacing: -0.02em;
-    line-height: 1.08;
+    line-height: 1.12;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -280,7 +258,7 @@
     color: var(--fyro-on-accent);
     background: var(--fyro-orange);
     border: none;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 0.85rem 1.5rem;
     cursor: pointer;
     transition: background 0.18s ease;
@@ -302,7 +280,7 @@
     color: var(--fyro-near-black);
     background: transparent;
     border: 1px solid var(--fyro-border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 0.85rem 1.4rem;
     cursor: pointer;
     transition: border-color 0.18s ease, background 0.18s ease;
@@ -365,14 +343,14 @@
     line-height: 1.45;
     color: var(--fyro-gray-mid);
   }
-  .fy-demo-cta-dark .fy-demo-offer { color: #C9CED6; }
+  .fy-demo-cta-dark .fy-demo-offer { color: #D5D8DE; }
   .fy-demo-cta-dark .fyro-btn-outline {
-    border-color: rgba(255,255,255,.28);
+    border-color: rgba(255,255,255,.35);
     color: #fff;
   }
   .fy-demo-cta-dark .fyro-btn-outline:hover {
-    border-color: rgba(255,255,255,.6);
-    background: rgba(255,255,255,.04);
+    border-color: #fff;
+    background: rgba(255,255,255,.06);
   }
 
   .fy-faq { display: grid; border-top: 1px solid var(--fyro-border); }

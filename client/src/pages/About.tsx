@@ -108,7 +108,7 @@ export default function About() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)", position: "relative", overflow: "hidden" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 80% 30%, rgba(248,121,4,0.10) 0%, transparent 60%)" }} />
         <div id="about-hero" style={{ ...sectionStyle, padding: "4.5rem 2.5rem 4.5rem", position: "relative", display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "3.5rem", alignItems: "center" }}>
           <div>
@@ -236,7 +236,7 @@ export default function About() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "radial-gradient(circle at 50% 45%, rgba(248,121,4,0.14) 0%, var(--fyro-black) 70%)",
+                background: "var(--fyro-bg-section)",
                 borderRight: "1px solid var(--fyro-border)",
               }}
             >

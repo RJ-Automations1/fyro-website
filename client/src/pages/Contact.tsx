@@ -273,11 +273,11 @@ function BookingSidebar({
         <div style={{ padding: "1rem 1.5rem", borderTop: "1px solid var(--fyro-border)", background: "rgba(34,197,94,0.10)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <CheckCircle2 size={14} color="#16a34a" />
-            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.9rem", color: "#86efac", fontWeight: 600 }}>
+            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.9rem", color: "#166534", fontWeight: 600 }}>
               {selectedSlot.label} · {selectedSlot.date}
             </span>
           </div>
-          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", color: "#86efac", margin: "0.25rem 0 0" }}>
+          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", color: "#166534", margin: "0.25rem 0 0" }}>
             Slot selected. Fill out the form and submit to confirm.
           </p>
         </div>
@@ -377,7 +377,7 @@ export default function Contact() {
     <div style={{ background: "var(--fyro-bg)", minHeight: "100vh" }}>
       <Navbar />
 
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)" }}>
         <div style={{ ...sectionStyle, padding: "5rem 2.5rem 3rem" }}>
           <h1
             style={{
@@ -471,7 +471,7 @@ export default function Contact() {
                 {selectedSlot ? (
                   <div style={{ padding: "0.85rem 1.25rem", background: "rgba(34,197,94,0.10)", border: "1px solid rgba(34,197,94,0.35)", borderRadius: "8px", display: "flex", alignItems: "center", gap: "0.6rem" }}>
                     <CheckCircle2 size={16} color="#16a34a" />
-                    <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.95rem", color: "#86efac", fontWeight: 600 }}>
+                    <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.95rem", color: "#166534", fontWeight: 600 }}>
                       {selectedSlot.label} · {selectedSlot.date} (ET)
                     </span>
                   </div>
@@ -525,7 +525,7 @@ export default function Contact() {
                 </div>
 
                 {submitError && (
-                  <div role="alert" style={{ padding: "0.85rem 1.25rem", background: "rgba(244,63,94,0.10)", border: "1px solid #fecdd3", borderRadius: "8px", fontFamily: "var(--fyro-font)", fontSize: "0.95rem", color: "#FB7185" }}>
+                  <div role="alert" style={{ padding: "0.85rem 1.25rem", background: "rgba(244,63,94,0.10)", border: "1px solid #fecdd3", borderRadius: "8px", fontFamily: "var(--fyro-font)", fontSize: "0.95rem", color: "#9F1239" }}>
                     {submitError}
                   </div>
                 )}
@@ -570,6 +570,7 @@ export default function Contact() {
           }
           @media (max-width: 560px) {
             #form-row-1, #form-row-2, #form-row-3 { grid-template-columns: 1fr !important; }
+            [role="alert"] { padding-right: 4.5rem !important; }
           }
         `}</style>
 

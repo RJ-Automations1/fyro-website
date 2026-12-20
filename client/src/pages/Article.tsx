@@ -215,7 +215,7 @@ export default function Article() {
       <Navbar />
 
       {/* Article header */}
-      <div style={{ maxWidth: 800, margin: "0 auto", padding: "7rem 2rem 3rem" }}>
+      <div style={{ maxWidth: 800, margin: "0 auto", padding: "3.5rem 2rem 3rem" }}>
         <Link href="/insights">
           <span
             style={{
@@ -399,7 +399,7 @@ export default function Article() {
               flexShrink: 0,
             }}
           >
-            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", fontWeight: 700, color: "#fff", letterSpacing: "0.04em" }}>RJ</span>
+            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", fontWeight: 700, color: "var(--fyro-near-black)", letterSpacing: "0.04em" }}>RJ</span>
           </div>
           <div>
             <div style={{ fontFamily: "var(--fyro-font)", fontSize: "0.875rem", fontWeight: 700, color: "var(--fyro-near-black)" }}>
