@@ -1,439 +1,286 @@
-/*
- * FYRO HOME
- * Rhythm: dark hero (the one animated moment: agents passing work) → light
- * services → dark government-contracting band → light projects and process →
- * dark closing call to book. Orange fills only the primary action and marks
- * agent activity; headings are plain white or ink, never one-word highlights.
- */
-import { useRef, useState } from "react";
 import { Link } from "wouter";
-import { Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AgentNetwork from "@/components/AgentNetwork";
-import SystemGraphic from "@/components/SystemGraphic";
-import { AgentFeed, SpeedToLeadCard, CRMCard, WorkflowCard, RFPCard } from "@/components/AgentVisuals";
+import DemoCta from "@/components/DemoCta";
+import FaqList from "@/components/FaqList";
 import { WORK } from "@/data/work";
-import { openChat } from "@/lib/chat";
 
-const wrap = { maxWidth: 1200, margin: "0 auto", padding: "0 32px" } as const;
+const wrap = { maxWidth: 1120, margin: "0 auto", padding: "0 32px" } as const;
 
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="fy-bullets">
-      {items.map((b) => (
-        <li key={b}>{b}</li>
-      ))}
-    </ul>
-  );
-}
-
-function DemoButton({ label = "Book a free demo" }: { label?: string }) {
-  return (
-    <Link href="/contact" className="fyro-btn-primary fy-btn-lg">
-      {label}
-    </Link>
-  );
-}
-
-function ChatButton({ label = "Chat with our AI agent" }: { label?: string }) {
-  return (
-    <button type="button" onClick={() => openChat()} className="fyro-btn-outline fy-btn-lg">
-      {label}
-    </button>
-  );
-}
-
-// ─── WHAT WE BUILD ────────────────────────────────────────────────────────
 const SERVICES = [
   {
-    title: "Speed-to-lead call agent",
-    lead: "A new lead gets a phone call in seconds, not hours.",
-    bullets: [
-      "Calls every new lead back the moment they fill out a form",
-      "Qualifies them with your questions, in a natural voice",
-      "Books the appointment straight onto your calendar",
-      "Logs the call, notes, and next step in your CRM",
-      "Works nights, weekends, and holidays",
-    ],
-    Visual: SpeedToLeadCard,
+    title: "Speed-to-lead",
+    body: "A new lead gets a call in seconds. The agent qualifies them with your questions, books the appointment, and logs the next step.",
   },
   {
     title: "Custom CRMs",
-    lead: "A CRM built around how your team already works.",
-    bullets: [
-      "Your pipeline, stages, and fields, not someone else's template",
-      "Follow-ups, reminders, and work orders that create themselves",
-      "Every customer's history in one place",
-      "Connected to your calls, texts, email, and invoicing",
-    ],
-    Visual: CRMCard,
+    body: "A CRM built around your pipeline, with follow-ups, reminders, and work orders that create themselves.",
   },
   {
-    title: "Custom workflows",
-    lead: "The busywork around the job, done automatically.",
-    bullets: [
-      "Client intake and onboarding",
-      "Texts, job updates, and review requests",
-      "Reports, documents, and close-out packets",
-      "Invoicing and collections follow-up",
-      "State portal and regulatory filings",
-    ],
-    Visual: WorkflowCard,
+    title: "Workflows",
+    body: "Intake, job updates, documents, invoicing follow-up, and state filings, done in the tools and templates you already use.",
   },
-];
-
-const RFP_POINTS = [
-  "Watches procurement portals every day, so you never miss a bid",
-  "Reads the whole solicitation: scope, scoring criteria, and deadlines",
-  "Scores your fit against your real past performance",
-  "Drafts the response from your own past work, not boilerplate",
-  "A person reviews everything before it's submitted",
-];
-
-// Matches the five steps narrated in the explainer video; `at` is where each starts.
-const VIDEO_CHAPTERS = [
-  { t: "Scans every government portal for you", at: 0 },
-  { t: "Matches bids to what your company does", at: 9 },
-  { t: "Scores your likelihood to win", at: 19 },
-  { t: "Sends it to you to approve", at: 34 },
-  { t: "Writes the full proposal, ready to submit", at: 48 },
+  {
+    title: "RFP response",
+    body: "The agent finds bids worth chasing, reads the full solicitation, and drafts from the firm's own past work. A person reviews before anything is submitted.",
+  },
 ];
 
 const INDUSTRIES = ["Government contracting", "Fire protection", "Environmental services", "Electrical contracting", "Events"];
 
-function RFPShowcase() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [current, setCurrent] = useState(-1);
-  const playFrom = (at?: number) => {
-    const v = ref.current;
-    if (!v) return;
-    if (at !== undefined) v.currentTime = at;
-    setPlaying(true);
-    v.play();
-  };
-  const onTime = () => {
-    const now = ref.current?.currentTime ?? 0;
-    let idx = -1;
-    VIDEO_CHAPTERS.forEach((c, i) => {
-      if (now >= c.at) idx = i;
-    });
-    setCurrent(idx);
-  };
-  return (
-    <div className="fy-two fy-two-video">
-      <div className="fy-video">
-        <video
-          ref={ref}
-          controls={playing}
-          playsInline
-          preload="metadata"
-          onTimeUpdate={onTime}
-          onEnded={() => setPlaying(false)}
-          poster="/manus-storage/rfp-explainer-poster.jpg"
-        >
-          <source src="/manus-storage/rfp-explainer_9fb0697a.mp4" type="video/mp4" />
-        </video>
-        {!playing && (
-          <button type="button" onClick={() => playFrom()} className="fy-video-play" aria-label="Play the one-minute RFP agent walkthrough">
-            <span className="fy-play-disc">
-              <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />
-            </span>
-            <span className="fy-play-label">Watch the 1-minute walkthrough</span>
-          </button>
-        )}
-      </div>
-
-      <div>
-        <h3 className="fy-h3" style={{ marginBottom: 8 }}>What you&rsquo;ll see</h3>
-        <p className="fy-muted" style={{ marginBottom: 18 }}>Select a step to jump to it.</p>
-        <ol className="fy-chapters">
-          {VIDEO_CHAPTERS.map((c, i) => (
-            <li key={c.t}>
-              <button type="button" onClick={() => playFrom(c.at)} aria-current={current === i ? "step" : undefined}>
-                <span className="fy-chapter-n">{i + 1}</span>
-                <span className="fy-chapter-t">{c.t}</span>
-                <span className="fy-chapter-at">0:{String(c.at).padStart(2, "0")}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
+const FAQS = [
+  {
+    q: "What does Fyro Agents build?",
+    a: "Custom AI agents, CRMs, and workflows for service companies and government contractors.",
+  },
+  {
+    q: "Who is this for?",
+    a: "Service businesses that live on leads, jobs, and follow-up, and government contractors who spend too many hours on RFPs.",
+  },
+  {
+    q: "What happens on the demo?",
+    a: "Fifteen minutes. You show how the business runs. We tell you what we would build, including whether the 10 hours of free work going into 2027 is a fit.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Book a demo call, or ask the chat assistant to find a time.",
+  },
+];
 
 export default function Home() {
   return (
-    <div style={{ background: "var(--fyro-bg)", minHeight: "100vh" }}>
+    <div style={{ background: "#fff", minHeight: "100vh" }}>
       <Navbar />
 
-      {/* ── HERO ── */}
       <section className="fy-hero">
-        <img src="/brand/fyro-mark.png" alt="" aria-hidden="true" className="fy-hero-mark" />
-        <AgentNetwork />
-        <div className="fy-hero-scrim" aria-hidden="true" />
-
-        <div className="fy-hero-grid" style={wrap}>
-          <div className="fy-hero-copy">
-            <h1 className="fy-display">
-              Every lead called back. Every bid drafted. Every follow-up sent.
-            </h1>
-            <p className="fy-hero-lede">
-              Fyro builds custom AI agents, CRMs, and workflows for service companies and
-              government contractors, so the work gets done while your team is on the job.
-            </p>
-            <div className="fy-actions">
-              <DemoButton />
-              <ChatButton />
-            </div>
-            <p className="fy-fineprint">Free 15-minute demo, built around your business.</p>
-          </div>
-
-          <div className="fy-hero-feed">
-            <AgentFeed />
-          </div>
+        <div style={wrap} className="fy-hero-inner">
+          <p className="fy-kicker">Fyro Agents</p>
+          <h1>The work gets done before your team has to chase it.</h1>
+          <p className="fy-hero-lede">
+            Custom AI agents, CRMs, and workflows for service companies and government contractors.
+            Leads get called back, bids get drafted, and follow-up goes out while the team is on the job.
+          </p>
+          <DemoCta align="center" secondary="how" />
         </div>
 
-        <div style={{ ...wrap, width: "100%", position: "relative", zIndex: 2 }}>
-          <div className="fy-hero-foot">
-            <span className="fy-hero-foot-label">Running today in</span>
-            <ul>
-              {INDUSTRIES.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
+        <div style={wrap}>
+          <div className="fy-product" aria-label="Fyro systems at work">
+            <div className="fy-product-bar">
+              <span>Fyro workspace</span>
+              <span>Service operations</span>
+            </div>
+            <div className="fy-product-grid">
+              <article>
+                <p>Speed-to-lead</p>
+                <h2>New lead</h2>
+                <ol>
+                  <li>Form submitted</li>
+                  <li>Agent calls back</li>
+                  <li>Qualified and booked</li>
+                </ol>
+              </article>
+              <article>
+                <p>RFP agent</p>
+                <h2>Open solicitation</h2>
+                <ol>
+                  <li>Portal scanned</li>
+                  <li>Fit scored</li>
+                  <li>Draft ready for review</li>
+                </ol>
+              </article>
+              <article>
+                <p>CRM</p>
+                <h2>Inspection due</h2>
+                <ol>
+                  <li>Schedule generated</li>
+                  <li>Work order created</li>
+                  <li>Customer notice queued</li>
+                </ol>
+              </article>
+              <article>
+                <p>Workflow</p>
+                <h2>Job complete</h2>
+                <ol>
+                  <li>Report filed</li>
+                  <li>Invoice prepared</li>
+                  <li>Follow-up scheduled</li>
+                </ol>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── WHAT WE BUILD ── */}
-      <section className="surface-light fy-section">
+      <section className="fy-industries">
+        <div style={wrap}>
+          <p>Running today in</p>
+          <ul>
+            {INDUSTRIES.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="fy-section">
         <div style={wrap}>
           <header className="fy-section-head">
-            <h2 className="fy-h2">Agents that take the busywork off your team.</h2>
-            <p className="fy-lede">
-              Each system is built for your business: your leads, your process, and the tools you already use.
-            </p>
+            <h2>Built for the work around the job</h2>
+            <p>Each system is designed around your process, your questions, and the tools your team already uses.</p>
           </header>
-
-          <div className="fy-services">
-            {SERVICES.map((s, i) => {
-              const Visual = s.Visual;
-              return (
-                <article key={s.title} className={`fy-two fy-service${i % 2 ? " fy-flip" : ""}`}>
-                  <div>
-                    <h3 className="fy-h3">{s.title}</h3>
-                    <p className="fy-service-lead">{s.lead}</p>
-                    <Bullets items={s.bullets} />
-                  </div>
-                  <div className="fy-visual">
-                    <Visual />
-                  </div>
-                </article>
-              );
-            })}
+          <div className="fy-cards">
+            {SERVICES.map((service) => (
+              <article key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.body}</p>
+              </article>
+            ))}
           </div>
-
-          <div className="fy-inline-cta">
-            <p>Want to see one of these working for your business?</p>
-            <DemoButton />
+          <div className="fy-center-cta">
+            <DemoCta align="center" />
           </div>
         </div>
       </section>
 
-      {/* ── GOVERNMENT CONTRACTORS ── */}
-      <section className="fy-section fy-dark-band">
+      <section className="fy-section fy-alt">
         <div style={wrap}>
           <header className="fy-section-head">
-            <p className="fyro-section-label" style={{ marginBottom: 12 }}>For government contractors</p>
-            <h2 className="fy-h2">Win more contracts with less proposal work.</h2>
-            <p className="fy-lede">
-              Fyro works with a lot of government contracting companies. The RFP agent finds the
-              bids worth chasing and writes the first draft, so your team spends its time on the win.
-            </p>
+            <h2>See the RFP agent work</h2>
+            <p>A one-minute walkthrough of how Fyro scans portals, scores fit, and drafts a proposal for a person to approve.</p>
           </header>
-
-          <RFPShowcase />
-
-          <div className="fy-two" style={{ marginTop: 96 }}>
-            <div>
-              <h3 className="fy-h3" style={{ marginBottom: 24 }}>What the RFP agent does</h3>
-              <Bullets items={RFP_POINTS} />
-              <div className="fy-actions" style={{ marginTop: 36 }}>
-                <DemoButton />
-                <Link href="/rfp-agent" className="fyro-btn-outline fy-btn-lg">RFP agent details</Link>
-              </div>
-            </div>
-            <div className="fy-visual">
-              <RFPCard />
-            </div>
+          <div className="fy-video">
+            <video controls playsInline preload="metadata" poster="/manus-storage/rfp-explainer-poster.jpg">
+              <source src="/manus-storage/rfp-explainer_9fb0697a.mp4" type="video/mp4" />
+            </video>
           </div>
+          <p className="fy-video-link">
+            <Link href="/rfp-agent" className="fyro-link">RFP agent details</Link>
+          </p>
         </div>
       </section>
 
-      {/* ── PROJECTS — described by industry; clients stay unnamed ── */}
-      <section className="surface-light fy-section">
+      <section className="fy-section">
         <div style={wrap}>
           <header className="fy-section-head fy-head-row">
             <div>
-              <h2 className="fy-h2">Systems we&rsquo;ve built</h2>
-              <p className="fy-lede">Real software running inside real businesses. Clients are named by industry only.</p>
+              <h2>Systems we have built</h2>
+              <p>Real software in real businesses. Clients are named by industry only.</p>
             </div>
             <Link href="/building" className="fyro-link">See all {WORK.length} projects</Link>
           </header>
-
           <div className="fy-work">
-            {WORK.map((w) => (
-              <Link key={w.slug} href="/building" className="fy-work-card">
-                <SystemGraphic kind={w.graphic} />
-                <div className="fy-work-body">
-                  <p className="fy-work-client">{w.client.replace(" · ", ", ")}</p>
-                  <h3>{w.title}</h3>
-                  <p>{w.summary}</p>
-                </div>
+            {WORK.map((item) => (
+              <Link key={item.slug} href="/building" className="fy-work-row">
+                <p>{item.client.replace(" · ", ", ")}</p>
+                <h3>{item.title}</h3>
+                <span>{item.summary}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── HOW IT WORKS — a real sequence, so it is numbered ── */}
-      <section className="surface-light fy-section fy-alt">
+      <section className="fy-section fy-alt">
         <div style={wrap}>
           <header className="fy-section-head">
-            <h2 className="fy-h2">From free demo to working agent</h2>
+            <h2>From demo to a working system</h2>
           </header>
           <ol className="fy-steps">
-            {[
-              { t: "Book a free demo", b: "Fifteen minutes. Show us how your business runs and where leads or hours are slipping." },
-              { t: "We build your agents", b: "Custom agents, CRM, and workflows, connected to the tools you already use." },
-              { t: "They go to work", b: "Your agents run around the clock. You review the results and we keep tuning them." },
-            ].map((s, i) => (
-              <li key={s.t}>
-                <span className="fy-step-n">{i + 1}</span>
-                <h3>{s.t}</h3>
-                <p>{s.b}</p>
-              </li>
-            ))}
+            <li>
+              <h3>Book a demo</h3>
+              <p>Fifteen minutes on how the business runs and where time is slipping.</p>
+            </li>
+            <li>
+              <h3>We build it</h3>
+              <p>Agents, CRM, and workflows, connected to the tools you already use.</p>
+            </li>
+            <li>
+              <h3>It goes live</h3>
+              <p>The system runs. Your team reviews the results, and we keep tuning it.</p>
+            </li>
           </ol>
         </div>
       </section>
 
-      {/* ── CLOSE ── */}
+      <section className="fy-section">
+        <div style={wrap}>
+          <header className="fy-section-head">
+            <h2>Questions before the demo</h2>
+          </header>
+          <FaqList items={FAQS} />
+        </div>
+      </section>
+
       <section className="fy-close">
-        <img src="/brand/fyro-mark.png" alt="" aria-hidden="true" className="fy-close-mark" />
-        <div style={{ ...wrap, position: "relative" }}>
-          <h2 className="fy-display fy-close-title">See what an agent would do in your business.</h2>
-          <p className="fy-hero-lede" style={{ maxWidth: 560 }}>
-            Pick a time that works for you, or ask our AI agent. It can book the demo right from the chat.
-          </p>
-          <div className="fy-actions">
-            <DemoButton />
-            <ChatButton label="Book through chat" />
-          </div>
+        <div style={wrap}>
+          <h2>Book a demo and see it on your operation.</h2>
+          <DemoCta align="center" secondary="chat" secondaryLabel="Ask the assistant" />
         </div>
       </section>
 
       <Footer />
 
       <style>{`
-        .fy-btn-lg { font-size: 17px; padding: 15px 26px; }
+        .fy-hero { padding: 72px 0 28px; text-align: center; }
+        .fy-hero-inner { max-width: 820px; }
+        .fy-kicker { margin: 0 0 18px; font-size: 15px; font-weight: 700; color: var(--fyro-accent-text); }
+        .fy-hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.04em; margin: 0 auto 20px; max-width: 16ch; }
+        .fy-hero-lede { font-size: 20px; line-height: 1.55; color: var(--fyro-gray-mid); max-width: 38em; margin: 0 auto 28px; }
+        .fy-hero .fy-demo-cta { justify-items: center; }
+        .fy-hero .fy-demo-offer { margin-left: auto; margin-right: auto; }
 
-        /* Hero */
-        .fy-hero { position: relative; overflow: hidden; background: var(--fyro-black); min-height: min(100vh, 940px); display: flex; flex-direction: column; justify-content: center; padding: 120px 0 0; }
-        .fy-hero-mark { position: absolute; right: -6%; top: 46%; transform: translateY(-50%); height: 80%; opacity: .06; pointer-events: none; }
-        .fy-hero-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,8,10,.94) 0%, rgba(7,8,10,.72) 42%, rgba(7,8,10,.2) 100%); }
-        .fy-hero-grid { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: center; pointer-events: none; }
-        .fy-hero-grid > * { pointer-events: auto; }
-        .fy-display { font-size: clamp(38px, 4.6vw, 62px); font-weight: 650; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.03em; color: #fff; margin-bottom: 28px; max-width: 15ch; }
-        .fy-hero-lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #C9CED6; max-width: 34em; margin-bottom: 36px; }
-        .fy-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-        .fy-hero .fyro-btn-outline, .fy-close .fyro-btn-outline, .fy-dark-band .fyro-btn-outline { border-color: rgba(255,255,255,.28); color: #fff; }
-        .fy-hero .fyro-btn-outline:hover, .fy-close .fyro-btn-outline:hover, .fy-dark-band .fyro-btn-outline:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.04); }
-        .fy-fineprint { margin-top: 16px; font-size: 15px; color: #8E95A0; }
-        .fy-hero-foot { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; margin-top: 72px; padding-top: 22px; padding-bottom: 26px; border-top: 1px solid rgba(255,255,255,.08); }
-        .fy-hero-foot-label { font-size: 15px; color: #8E95A0; }
-        .fy-hero-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; }
-        .fy-hero-foot li { font-size: 15px; font-weight: 600; color: #E4E7EC; }
+        .fy-product { margin-top: 56px; text-align: left; background: #F4F6F8; border: 1px solid var(--fyro-border); border-radius: 24px; padding: 18px; }
+        .fy-product-bar { display: flex; justify-content: space-between; gap: 16px; padding: 6px 10px 16px; font-size: 14px; font-weight: 700; color: var(--fyro-gray-mid); }
+        .fy-product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .fy-product-grid article { background: #fff; border: 1px solid var(--fyro-border); border-radius: 16px; padding: 18px; min-height: 210px; }
+        .fy-product-grid p { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--fyro-accent-text); }
+        .fy-product-grid h2 { font-size: 22px; margin: 0 0 14px; }
+        .fy-product-grid ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+        .fy-product-grid li { font-size: 15px; color: var(--fyro-gray-dark); padding-left: 14px; position: relative; }
+        .fy-product-grid li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--fyro-orange); }
 
-        /* Sections */
-        .fy-section { padding: 120px 0; }
-        .fy-alt { background: var(--fyro-bg-section); }
-        .fy-dark-band { background: var(--fyro-bg); }
-        .fy-section-head { max-width: 760px; margin-bottom: 72px; }
-        .fy-head-row { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
-        .fy-h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 650; font-stretch: 115%; letter-spacing: -0.025em; line-height: 1.06; margin-bottom: 18px; }
-        .fy-h3 { font-size: clamp(26px, 2.5vw, 34px); font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.1; }
-        .fy-lede { font-size: 20px; line-height: 1.55; color: var(--fyro-gray-mid); max-width: 38em; }
-        .fy-muted { font-size: 16px; color: var(--fyro-gray-mid); }
+        .fy-industries { padding: 28px 0 8px; }
+        .fy-industries > div { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; justify-content: center; }
+        .fy-industries p { margin: 0; color: var(--fyro-gray-mid); }
+        .fy-industries ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; }
+        .fy-industries li { font-weight: 700; }
 
-        .fy-two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-        .fy-two-video { grid-template-columns: 1.35fr 1fr; gap: 64px; }
-        .fy-services { display: grid; gap: 120px; }
-        .fy-flip > :first-child { order: 2; }
-        .fy-service-lead { font-size: 21px; line-height: 1.45; color: var(--fyro-gray-dark); margin: 12px 0 28px; }
-        .fy-visual { filter: drop-shadow(0 24px 48px rgba(10,14,22,.18)); }
+        .fy-section { padding: 88px 0; }
+        .fy-alt { background: #F7F8FA; }
+        .fy-section-head { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+        .fy-head-row { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; text-align: left; gap: 24px; flex-wrap: wrap; }
+        .fy-section h2, .fy-close h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; margin-bottom: 12px; }
+        .fy-section-head p { font-size: 18px; line-height: 1.55; color: var(--fyro-gray-mid); }
 
-        .fy-bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-        .fy-bullets li { position: relative; padding-left: 30px; font-size: 18px; line-height: 1.5; color: var(--fyro-gray-dark); }
-        .fy-bullets li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 14px; height: 8px; border-left: 2.5px solid var(--fyro-orange); border-bottom: 2.5px solid var(--fyro-orange); transform: rotate(-45deg); transform-origin: center; }
+        .fy-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .fy-cards article { border: 1px solid var(--fyro-border); border-radius: 18px; padding: 28px; background: #fff; }
+        .fy-cards h3 { font-size: 24px; margin-bottom: 10px; }
+        .fy-cards p { color: var(--fyro-gray-mid); line-height: 1.55; margin: 0; }
+        .fy-center-cta { margin-top: 36px; display: flex; justify-content: center; }
 
-        .fy-inline-cta { margin-top: 120px; padding: 36px 40px; border-radius: 16px; background: var(--fyro-panel); border: 1px solid var(--fyro-border); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-        .fy-inline-cta p { font-size: 22px; font-weight: 600; font-stretch: 110%; color: var(--fyro-near-black); }
+        .fy-video { max-width: 920px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #111; }
+        .fy-video video { width: 100%; display: block; aspect-ratio: 16/9; }
+        .fy-video-link { text-align: center; margin-top: 20px; }
 
-        /* Video */
-        .fy-video { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--fyro-border); }
-        .fy-video video { width: 100%; height: 100%; display: block; object-fit: cover; }
-        .fy-video-play { position: absolute; inset: 0; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, rgba(7,8,10,.15), rgba(7,8,10,.62)); color: #fff; }
-        .fy-play-disc { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--fyro-orange); color: var(--fyro-on-accent); transition: transform .2s ease; }
-        .fy-video-play:hover .fy-play-disc { transform: scale(1.06); }
-        .fy-play-label { font-size: 16px; font-weight: 600; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
-        .fy-chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fyro-border); }
-        .fy-chapters button { width: 100%; display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 14px; padding: 15px 4px; background: none; border: none; border-bottom: 1px solid var(--fyro-border); text-align: left; color: var(--fyro-near-black); }
-        .fy-chapters button:hover .fy-chapter-t, .fy-chapters button[aria-current] .fy-chapter-t { color: var(--fyro-accent-text); }
-        .fy-chapter-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; border: 1px solid var(--fyro-border); color: var(--fyro-gray-dark); }
-        .fy-chapters button[aria-current] .fy-chapter-n { background: var(--fyro-orange); border-color: var(--fyro-orange); color: var(--fyro-on-accent); }
-        .fy-chapter-t { font-size: 18px; font-weight: 500; transition: color .15s; }
-        .fy-chapter-at { font-size: 14px; color: var(--fyro-gray-light); font-variant-numeric: tabular-nums; }
+        .fy-work { border-top: 1px solid var(--fyro-border); }
+        .fy-work-row { display: grid; grid-template-columns: 240px 1fr 1.3fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--fyro-border); text-decoration: none; color: inherit; }
+        .fy-work-row p { margin: 0; color: var(--fyro-gray-mid); font-size: 15px; }
+        .fy-work-row h3 { font-size: 22px; margin: 0; }
+        .fy-work-row span { color: var(--fyro-gray-mid); line-height: 1.5; }
 
-        /* Projects */
-        .fy-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .fy-work-card { display: flex; flex-direction: column; text-decoration: none; background: var(--fyro-panel); border: 1px solid var(--fyro-border); border-radius: 14px; overflow: hidden; }
-        .fy-work-card svg { width: 100%; height: auto; }
-        .fy-work-card:hover h3 { color: var(--fyro-accent-text); }
-        .fy-work-body { padding: 22px 24px 26px; }
-        .fy-work-client { font-size: 14px; color: var(--fyro-gray-light); margin-bottom: 8px; }
-        .fy-work-body h3 { font-size: 21px; font-weight: 650; font-stretch: 108%; letter-spacing: -0.01em; margin-bottom: 8px; transition: color .15s; }
-        .fy-work-body p:last-child { font-size: 16px; line-height: 1.55; color: var(--fyro-gray-mid); }
+        .fy-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .fy-steps li { background: #fff; border: 1px solid var(--fyro-border); border-radius: 18px; padding: 24px; }
+        .fy-steps h3 { font-size: 22px; margin-bottom: 8px; }
+        .fy-steps p { margin: 0; color: var(--fyro-gray-mid); line-height: 1.5; }
 
-        /* Steps */
-        .fy-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-        .fy-steps li { border-top: 2px solid var(--fyro-near-black); padding-top: 24px; }
-        .fy-step-n { display: block; font-size: 15px; font-weight: 600; color: var(--fyro-accent-text); margin-bottom: 14px; }
-        .fy-steps h3 { font-size: 24px; font-weight: 650; font-stretch: 110%; margin-bottom: 10px; }
-        .fy-steps p { font-size: 17px; line-height: 1.55; color: var(--fyro-gray-mid); }
+        .fy-close { padding: 80px 0 96px; text-align: center; }
+        .fy-close h2 { max-width: 16ch; margin: 0 auto 24px; }
 
-        /* Close */
-        .fy-close { position: relative; overflow: hidden; background: var(--fyro-black); padding: 140px 0; }
-        .fy-close-mark { position: absolute; right: -4%; bottom: -18%; height: 120%; opacity: .07; pointer-events: none; }
-        .fy-close-title { max-width: 16ch; }
-
-        @media (max-width: 1024px) {
-          .fy-hero-grid { grid-template-columns: 1fr; gap: 48px; }
-          .fy-hero-feed { max-width: 520px; }
-          .fy-hero-mark { height: 46%; top: 24%; }
-          .fy-two, .fy-two-video { grid-template-columns: 1fr; gap: 44px; }
-          .fy-flip > :first-child { order: 0; }
-          .fy-work { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 700px) {
-          .fy-section { padding: 84px 0; }
-          .fy-services { gap: 84px; }
-          .fy-work, .fy-steps { grid-template-columns: 1fr; }
-          .fy-inline-cta { margin-top: 84px; padding: 28px 24px; }
-          .fy-hero-foot { gap: 12px; }
+        @media (max-width: 900px) {
+          .fy-product-grid, .fy-cards, .fy-steps, .fy-work-row { grid-template-columns: 1fr; }
+          .fy-hero, .fy-section, .fy-close, .fy-industries { padding-left: 0; padding-right: 0; }
+          .fy-hero-inner, .fy-hero > div, .fy-section > div, .fy-close > div, .fy-industries > div { padding-left: 20px; padding-right: 20px; }
+          .fy-hero h1 { max-width: none; }
         }
       `}</style>
     </div>

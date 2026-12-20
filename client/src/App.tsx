@@ -44,8 +44,11 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
+          <a href="#main" className="fy-skip">Skip to content</a>
           <Toaster />
-          <Router />
+          <div id="main">
+            <Router />
+          </div>
           <ChatWidget />
         </TooltipProvider>
       </ThemeProvider>

@@ -215,7 +215,7 @@ export default function Article() {
       <Navbar />
 
       {/* Article header */}
-      <div style={{ maxWidth: 800, margin: "0 auto", padding: "7rem 2rem 3rem" }}>
+      <div style={{ maxWidth: 800, margin: "0 auto", padding: "3.5rem 2rem 3rem" }}>
         <Link href="/insights">
           <span
             style={{
@@ -399,7 +399,7 @@ export default function Article() {
               flexShrink: 0,
             }}
           >
-            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", fontWeight: 700, color: "#fff", letterSpacing: "0.04em" }}>RJ</span>
+            <span style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", fontWeight: 700, color: "var(--fyro-near-black)", letterSpacing: "0.04em" }}>RJ</span>
           </div>
           <div>
             <div style={{ fontFamily: "var(--fyro-font)", fontSize: "0.875rem", fontWeight: 700, color: "var(--fyro-near-black)" }}>
@@ -463,18 +463,15 @@ export default function Article() {
           }}
         >
           <div>
-            <div style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", color: "rgba(255,255,255,0.4)", letterSpacing: "0", marginBottom: "0.5rem" }}>
-              READY TO BUILD?
-            </div>
-            <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1rem", fontWeight: 600, color: "#fff", lineHeight: 1.4, maxWidth: 360 }}>
-              Book a free demo and we'll show you what this looks like for your operation.
+            <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1rem", fontWeight: 600, color: "var(--fyro-near-black)", lineHeight: 1.4, maxWidth: 420 }}>
+              Book a demo call. We're offering 10 hours of free work going into 2027.
             </p>
           </div>
           <Link href="/contact">
             <span
               style={{
                 display: "inline-flex", alignItems: "center", gap: "0.5rem",
-                background: "var(--fyro-orange)", color: "#fff",
+                background: "var(--fyro-orange)", color: "var(--fyro-on-accent)",
                 padding: "0.875rem 1.75rem", borderRadius: "6px",
                 fontSize: "0.875rem", fontWeight: 600, cursor: "pointer",
                 fontFamily: "var(--fyro-font)",

@@ -7,14 +7,15 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const ENGAGEMENTS = [
   {
     tag: "IBM · NEW YORK",
     title: "Building AI agents that actually fit your company.",
     body: "Presented to business leaders at IBM's New York headquarters on building AI agent systems that integrate with real company workflows — not generic tools, but systems designed from the inside out. Covered the gap between AI demos and production deployments, and what it actually takes to build something that sticks.",
-    img: "/manus-storage/rj_ibm_23dcc16d.jpg",
-    alt: "RJ speaking at IBM New York",
+    img: null as string | null,
+    alt: "",
     year: "2025",
     type: "Keynote presentation",
   },
@@ -22,8 +23,8 @@ const ENGAGEMENTS = [
     tag: "MOREHOUSE COLLEGE · DREAMMAKERS SUMMIT 2026",
     title: "AI as a business tool — not a buzzword.",
     body: "Keynote speaker at Morehouse College's DreamMakers Summit 2026, presenting to student entrepreneurs and business leaders on the practical application of AI agents for service-based businesses. Focused on real implementation, real ROI, and the mindset shift required to go from experimenting with AI to actually transforming how a business operates.",
-    img: "/manus-storage/rj_speaking_1_0561f4b4.jpeg",
-    alt: "RJ speaking at Morehouse DreamMakers Summit 2026",
+    img: null as string | null,
+    alt: "",
     year: "2026",
     type: "Summit keynote",
   },
@@ -31,8 +32,8 @@ const ENGAGEMENTS = [
     tag: "MOREHOUSE COLLEGE · VOICE AGENTS WORKSHOP",
     title: "Teaching the next generation to build with AI.",
     body: "Led a hands-on workshop at Morehouse College on building voice agents and conversational AI systems. Students learned how to architect, build, and deploy real AI agents — not just use existing tools, but understand the underlying systems and build custom solutions for real business problems.",
-    img: "/manus-storage/rj_morehouse_teaching_2665d36f.jpeg",
-    alt: "RJ teaching voice agents at Morehouse College",
+    img: null as string | null,
+    alt: "",
     year: "2026",
     type: "Workshop",
   },
@@ -47,13 +48,6 @@ const ENGAGEMENTS = [
   },
 ];
 
-const GALLERY_IMGS = [
-  { src: "/manus-storage/rj_speaking_1_0561f4b4.jpeg", alt: "DreamMakers Summit — stage" },
-  { src: "/manus-storage/rj_speaking_2_073b0301.jpeg", alt: "DreamMakers Summit — presenting" },
-  { src: "/manus-storage/rj_speaking_3_2a87d240.jpeg", alt: "DreamMakers Summit — full stage" },
-  { src: "/manus-storage/rj_speaking_4_10cefbdc.jpeg", alt: "DreamMakers Summit — close up" },
-  { src: "/manus-storage/IMG_4713_7c20d053.jpg", alt: "RJ with guest at Morehouse DreamMakers Summit" },
-];
 
 export default function Speaking() {
   useEffect(() => {
@@ -80,7 +74,7 @@ export default function Speaking() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)" }}>
         <div style={{ ...sectionStyle, padding: "5rem 2.5rem 4rem" }}>
           <div className="fade-up" style={{ marginBottom: "1.75rem" }}>
             <span className="fyro-category-pill">Speaking & engagements</span>
@@ -129,9 +123,10 @@ export default function Speaking() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: i % 2 === 0 ? "1fr 1fr" : "1fr 1fr",
-                gap: "4rem",
-                alignItems: "center",
+                gridTemplateColumns: "1fr",
+                gap: "1.5rem",
+                alignItems: "start",
+                maxWidth: 760,
               }}
               id={`eng-grid-${i}`}
             >
@@ -178,31 +173,6 @@ export default function Speaking() {
                 </div>
               </div>
 
-              {/* Image side */}
-              <div className="fade-up" style={{ order: i % 2 === 0 ? 2 : 1 }}>
-                <div
-                  style={{
-                    borderRadius: "8px",
-                    overflow: "hidden",
-                    border: "1px solid var(--fyro-border)",
-                    aspectRatio: "4/3",
-                  }}
-                >
-                  {eng.img ? (
-                    <img
-                      src={eng.img}
-                      alt={eng.alt}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
-                    />
-                  ) : (
-                    <div style={{ width: "100%", height: "100%", minHeight: 280, background: "var(--fyro-bg)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1.25rem", padding: "2.5rem", textAlign: "center" as const }}>
-                      <div style={{ fontFamily: "var(--fyro-font)", fontSize: "0.85rem", letterSpacing: "0", color: "var(--fyro-accent-text)", }}>AfroTech 2025 · Houston</div>
-                      <div style={{ fontFamily: "var(--fyro-font)", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", fontWeight: 800, color: "#FFFFFF", lineHeight: 1.15, letterSpacing: "-0.02em" }}>Selected. Competed. Featured.</div>
-                      <div style={{ width: 40, height: 2, background: "var(--fyro-orange)" }} />
-                    </div>
-                  )}
-                </div>
-              </div>
             </div>
           </div>
           <style>{`
@@ -214,54 +184,6 @@ export default function Speaking() {
         </section>
       ))}
 
-      {/* ── PHOTO STRIP ── */}
-      <section style={{ padding: "6rem 0", background: "var(--fyro-bg-section)", borderTop: "1px solid var(--fyro-border)" }}>
-        <div style={sectionStyle}>
-          <div className="fade-up" style={{ marginBottom: "2.5rem" }}>
-            <span className="fyro-section-label">DreamMakers Summit 2026</span>
-            <h2
-              style={{
-                fontFamily: "var(--fyro-font)",
-                fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
-                fontWeight: 800,
-                color: "var(--fyro-near-black)",
-                letterSpacing: "-0.025em",
-                marginTop: "0.75rem",
-              }}
-            >
-              Morehouse College, Atlanta
-            </h2>
-          </div>
-          <div
-            className="fade-up"
-            style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1rem" }}
-            id="gallery-grid"
-          >
-            {GALLERY_IMGS.map((img) => (
-              <div
-                key={img.src}
-                style={{
-                  borderRadius: "6px",
-                  overflow: "hidden",
-                  border: "1px solid var(--fyro-border)",
-                  aspectRatio: "4/3",
-                }}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-        <style>{`
-          @media (max-width: 900px) { #gallery-grid { grid-template-columns: repeat(3, 1fr) !important; } }
-          @media (max-width: 600px) { #gallery-grid { grid-template-columns: repeat(2, 1fr) !important; } }
-          @media (max-width: 400px) { #gallery-grid { grid-template-columns: 1fr !important; } }
-        `}</style>
-      </section>
 
       {/* ── SPEAKING INQUIRY ── */}
       <section style={{ padding: "6rem 0", background: "var(--fyro-bg)", borderTop: "1px solid var(--fyro-border)" }}>
@@ -297,8 +219,9 @@ export default function Speaking() {
               panels, workshops, and corporate events.
             </p>
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              Get in touch
+              Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

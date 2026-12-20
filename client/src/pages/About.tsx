@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FyroLogo from "@/components/FyroLogo";
+import OfferNote from "@/components/OfferNote";
 
 const INDUSTRIES = [
   "Government Contracting",
@@ -58,7 +59,7 @@ const FAQS = [
   },
   {
     q: "How do I get started?",
-    a: "Book a free 15-minute demo. We'll walk through your operation, identify the highest-leverage AI opportunities, and tell you exactly what we'd build — no commitment required.",
+    a: "Book a demo call. We'll walk through your operation, identify the highest-leverage AI opportunities, and tell you exactly what we'd build. We're offering 10 hours of free work going into 2027.",
   },
 ];
 
@@ -107,9 +108,8 @@ export default function About() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 80% 30%, rgba(248,121,4,0.10) 0%, transparent 60%)" }} />
-        <div id="about-hero" style={{ ...sectionStyle, padding: "4.5rem 2.5rem 4.5rem", position: "relative", display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "3.5rem", alignItems: "center" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)", position: "relative", overflow: "hidden" }}>
+        <div id="about-hero" style={{ ...sectionStyle, padding: "4.5rem 2.5rem 4.5rem", position: "relative" }}>
           <div>
             <div className="fade-up" style={{ marginBottom: "1.75rem" }}>
               <span className="fyro-category-pill">About Fyro</span>
@@ -140,28 +140,12 @@ export default function About() {
               <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontSize: "1rem", padding: "0.9rem 1.9rem" }}>
                 Book a free demo
               </Link>
-              <Link href="/founder" className="fyro-btn-outline" style={{ fontSize: "1rem", padding: "0.9rem 1.6rem" }}>
-                Meet the founder
+              <Link href="/building" className="fyro-btn-outline" style={{ fontSize: "1rem", padding: "0.9rem 1.6rem" }}>
+                See the work
               </Link>
             </div>
+            <OfferNote />
           </div>
-
-          {/* Founder up front, per the owner: a buyer meets the person building their systems. */}
-          <Link href="/founder" className="fade-up" style={{ textDecoration: "none", display: "block" }}>
-            <figure style={{ margin: 0, position: "relative", borderRadius: 14, overflow: "hidden", border: "1px solid var(--fyro-border)", boxShadow: "0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(248,121,4,0.10)", aspectRatio: "4/5", maxHeight: 560 }}>
-              <img
-                src="/manus-storage/rj_speaking_4_10cefbdc.jpeg"
-                alt="Robert Robinson Jr., founder and owner of Fyro"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
-              />
-              <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "4rem 1.5rem 1.4rem", background: "linear-gradient(transparent, rgba(0,0,0,0.88))" }}>
-                <span className="fyro-section-label">Founder &amp; Owner</span>
-                <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1.6rem", fontWeight: 800, color: "#fff", marginTop: "0.3rem", letterSpacing: "-0.02em" }}>
-                  Robert Robinson Jr.
-                </p>
-              </figcaption>
-            </figure>
-          </Link>
         </div>
         <style>{`
           @media (max-width: 900px) {
@@ -234,7 +218,7 @@ export default function About() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "radial-gradient(circle at 50% 45%, rgba(248,121,4,0.14) 0%, var(--fyro-black) 70%)",
+                background: "var(--fyro-bg-section)",
                 borderRight: "1px solid var(--fyro-border)",
               }}
             >
@@ -426,8 +410,9 @@ export default function About() {
               what we&rsquo;d build and what it would do for your business.
             </p>
             <Link href="/contact" className="fyro-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              Pick a time
+              Book a free demo
             </Link>
+            <OfferNote />
           </div>
         </div>
       </section>

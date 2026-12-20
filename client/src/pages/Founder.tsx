@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 
 const CREDENTIALS = [
   { place: "IBM New York", sub: "Featured speaker" },
@@ -16,13 +17,6 @@ const CREDENTIALS = [
   { place: "AfroTech 2025", sub: "Houston · Selected & featured" },
 ];
 
-const PHOTOS = [
-  { src: "/manus-storage/rj_speaking_1_0561f4b4.jpeg", alt: "RJ on stage at the Morehouse DreamMakers Summit" },
-  { src: "/manus-storage/rj_speaking_2_073b0301.jpeg", alt: "RJ presenting at the DreamMakers Summit" },
-  { src: "/manus-storage/rj_speaking_3_2a87d240.jpeg", alt: "RJ on the full DreamMakers Summit stage" },
-  { src: "/manus-storage/rj_ibm_23dcc16d.jpg", alt: "RJ speaking at IBM New York" },
-  { src: "/manus-storage/IMG_4713_7c20d053.jpg", alt: "RJ with a guest at the DreamMakers Summit" },
-];
 
 const bodyText = {
   fontFamily: "var(--fyro-font)",
@@ -67,18 +61,10 @@ export default function Founder() {
       <Navbar />
 
       {/* ── FOUNDER HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg-section)", borderBottom: "1px solid var(--fyro-border)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg-section)", borderBottom: "1px solid var(--fyro-border)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div id="founder-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
-            <div style={{ overflow: "hidden", maxHeight: 640 }}>
-              <img
-                src="/manus-storage/rj_speaking_4_10cefbdc.jpeg"
-                alt="Robert Robinson Jr., founder of Fyro"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
-              />
-            </div>
-
-            <div style={{ padding: "4.5rem 3.5rem", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div id="founder-grid">
+            <div style={{ padding: "4.5rem 2.5rem", display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 760 }}>
               <div className="fade-up" style={{ marginBottom: "1.5rem" }}>
                 <span className="fyro-category-pill">Founder</span>
               </div>
@@ -121,6 +107,7 @@ export default function Founder() {
                   Fyro on LinkedIn <ArrowUpRight size={14} />
                 </a>
               </div>
+              <OfferNote />
             </div>
           </div>
         </div>
@@ -177,18 +164,7 @@ export default function Founder() {
             </Link>
           </div>
 
-          <div className="fade-up" id="founder-photos" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1rem" }}>
-            {PHOTOS.map((p) => (
-              <div key={p.src} style={{ borderRadius: 6, overflow: "hidden", border: "1px solid var(--fyro-border)", aspectRatio: "4/5" }}>
-                <img src={p.src} alt={p.alt} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
-              </div>
-            ))}
-          </div>
         </div>
-        <style>{`
-          @media (max-width: 900px) { #founder-photos { grid-template-columns: repeat(3, 1fr) !important; } }
-          @media (max-width: 600px) { #founder-photos { grid-template-columns: repeat(2, 1fr) !important; } }
-        `}</style>
       </section>
 
       {/* ── BACK TO THE COMPANY ── */}

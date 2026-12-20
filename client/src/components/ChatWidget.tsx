@@ -20,7 +20,7 @@ export function openChat(message?: string) {
 }
 
 const GREETING =
-  "Hi! I'm Fyro's AI assistant. Want to see how an AI agent could work in your business? I can answer questions or book you a free demo in under a minute.";
+  "Hi! I'm Fyro's AI assistant. I can answer questions or book you a free demo. We're offering 10 hours of free work going into 2027.";
 const QUICK_REPLIES = [
   "Book a free demo",
   "What do you build?",
@@ -120,8 +120,10 @@ export default function ChatWidget() {
   }, [messages, sending, open]);
 
   // Teaser bubble after ~8s, once per session, only if the chat hasn't been used.
+  // Skip it on the booking page so it never covers the calendar.
   useEffect(() => {
     if (sessionFlag(TEASER_KEY) || messagesRef.current.length > 0) return;
+    if (window.location.pathname === "/contact") return;
     const t = window.setTimeout(() => {
       setTeaser(true);
       sessionFlag(TEASER_KEY, true);
@@ -356,27 +358,18 @@ const CSS = `
   position: fixed; right: 24px; bottom: 24px; z-index: 1000;
   width: 58px; height: 58px; border-radius: 50%; border: none;
   display: flex; align-items: center; justify-content: center;
-  background: var(--fyro-orange); color: #fff; cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  background: var(--fyro-orange); color: var(--fyro-on-accent); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(27,31,39,0.18);
   transition: transform .15s ease, background .15s ease;
 }
 .fyro-chat-launcher:hover { background: var(--fyro-orange-bright, var(--fyro-orange)); transform: scale(1.05); }
-.fyro-chat-launcher:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.fyro-chat-launcher:not(.is-open)::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(248,121,4,0.55);
-  animation: fyro-chat-pulse 2.6s ease-out infinite; pointer-events: none;
-}
-@keyframes fyro-chat-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(248,121,4,0.5); }
-  70%, 100% { box-shadow: 0 0 0 16px rgba(248,121,4,0); }
-}
+.fyro-chat-launcher:focus-visible { outline: 2px solid var(--fyro-near-black); outline-offset: 3px; }
 
 .fyro-chat-teaser {
   position: fixed; right: 92px; bottom: 34px; z-index: 1000;
   display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 124px);
   background: var(--fyro-panel); border: 1px solid var(--fyro-border); border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.45); padding: 4px 4px 4px 0;
+  box-shadow: 0 8px 24px rgba(27,31,39,0.12); padding: 4px 4px 4px 0;
   animation: fyro-chat-in .25s ease-out;
 }
 .fyro-chat-teaser-text {
@@ -394,7 +387,7 @@ const CSS = `
   width: 380px; height: 560px; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px);
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--fyro-bg); border: 1px solid var(--fyro-border); border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  box-shadow: 0 18px 40px rgba(27,31,39,0.16);
   font-family: var(--fyro-font); color: var(--fyro-near-black);
   animation: fyro-chat-in .2s ease-out;
 }
@@ -431,12 +424,12 @@ const CSS = `
   color: var(--fyro-near-black); border-bottom-left-radius: 4px;
 }
 .fyro-chat-bubble.is-user {
-  background: var(--fyro-orange); color: #fff; border-bottom-right-radius: 4px;
+  background: var(--fyro-orange); color: var(--fyro-on-accent); border-bottom-right-radius: 4px;
 }
 .fyro-chat-bubble.is-error { border-color: rgba(248,121,4,.45); }
 .fyro-chat-link { color: var(--fyro-orange); text-decoration: underline; text-underline-offset: 2px; }
 .fyro-chat-booked {
-  display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: #4ADE80;
+  display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: #166534;
   background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); border-radius: 999px; padding: 3px 10px;
 }
 
@@ -470,14 +463,14 @@ const CSS = `
 .fyro-chat-input:disabled { opacity: .6; }
 .fyro-chat-send {
   flex: none; width: 40px; height: 40px; border-radius: 10px; border: none; cursor: pointer;
-  background: var(--fyro-orange); color: #fff; display: flex; align-items: center; justify-content: center;
+  background: var(--fyro-orange); color: var(--fyro-on-accent); display: flex; align-items: center; justify-content: center;
 }
 .fyro-chat-send:disabled { opacity: .4; cursor: default; }
 
 @media (max-width: 479px) {
   .fyro-chat-launcher { right: 16px; bottom: 16px; width: 54px; height: 54px; }
   .fyro-chat-launcher.is-open { display: none; }
-  .fyro-chat-teaser { right: 80px; bottom: 24px; max-width: calc(100vw - 96px); }
+  .fyro-chat-teaser { right: 16px; left: 16px; bottom: 82px; max-width: none; }
   .fyro-chat-panel {
     left: 16px; right: 16px; bottom: 16px; top: 16px;
     width: auto; height: auto; max-height: none;

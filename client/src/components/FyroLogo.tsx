@@ -28,7 +28,7 @@ const RATIO: Record<Variant, number> = {
 
 export default function FyroLogo({
   variant = "nav",
-  theme = "dark",
+  theme = "light",
   height = 28,
   className,
 }: {

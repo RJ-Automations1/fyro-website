@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OfferNote from "@/components/OfferNote";
 import SystemGraphic from "@/components/SystemGraphic";
 import { WORK, LIVE_COUNT, type WorkItem } from "@/data/work";
 
@@ -30,7 +31,7 @@ function StatusChip({ status }: { status: WorkItem["status"] }) {
         letterSpacing: "0",
         padding: "4px 9px",
         border: `1px solid ${live ? "rgba(248,121,4,0.35)" : "var(--fyro-border)"}`,
-        color: live ? "var(--fyro-orange)" : "var(--fyro-gray-light)",
+        color: live ? "var(--fyro-accent-text)" : "var(--fyro-gray-light)",
         whiteSpace: "nowrap",
       }}
     >
@@ -59,7 +60,7 @@ export default function Building() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section style={{ paddingTop: 64 }}>
+      <section style={{ paddingTop: 0 }}>
         <div style={{ ...section, padding: "5rem 2.5rem 3.5rem" }}>
           <span className="fyro-category-pill">Building</span>
           <h1
@@ -229,7 +230,7 @@ export default function Building() {
               fontFamily: "var(--fyro-font)",
               fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
               fontWeight: 800,
-              color: "#fff",
+              color: "var(--fyro-near-black)",
               letterSpacing: "-0.025em",
               lineHeight: 1.15,
               marginBottom: 14,
@@ -237,12 +238,13 @@ export default function Building() {
           >
             Want one of these running in your business?
           </h2>
-          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.7, maxWidth: 460, marginBottom: 28 }}>
+          <p style={{ fontFamily: "var(--fyro-font)", fontSize: "1rem", color: "var(--fyro-gray-mid)", lineHeight: 1.7, maxWidth: 460, marginBottom: 28 }}>
             Book a free 15-minute call. We&rsquo;ll walk through your operation and tell you exactly what we&rsquo;d build.
           </p>
           <Link href="/contact" className="fyro-btn-primary">
             Book a free demo
           </Link>
+          <OfferNote />
         </div>
       </section>
 

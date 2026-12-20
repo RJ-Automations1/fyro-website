@@ -48,7 +48,7 @@ export default function Insights() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section style={{ paddingTop: 64, background: "var(--fyro-bg)" }}>
+      <section style={{ paddingTop: 0, background: "var(--fyro-bg)" }}>
         <div style={{ ...sectionStyle, padding: "5rem 2.5rem 4rem" }}>
           <div className="fade-up" style={{ marginBottom: "1.75rem" }}>
             <span className="fyro-category-pill">Insights</span>
@@ -112,8 +112,8 @@ export default function Insights() {
                   padding: "0.4rem 0.9rem",
                   borderRadius: "999px",
                   border: `1px solid ${activeCategory === cat ? "var(--fyro-near-black)" : "var(--fyro-border)"}`,
-                  background: activeCategory === cat ? "var(--fyro-near-black)" : "transparent",
-                  color: activeCategory === cat ? "#fff" : "var(--fyro-gray-mid)",
+                  background: activeCategory === cat ? "var(--fyro-orange)" : "transparent",
+                  color: activeCategory === cat ? "var(--fyro-on-accent)" : "var(--fyro-gray-mid)",
                   cursor: "pointer",
                   transition: "all 0.18s ease",
                 }}

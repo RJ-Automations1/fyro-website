@@ -123,7 +123,7 @@ export default function Privacy() {
     <div style={{ background: "var(--fyro-bg)", minHeight: "100vh" }}>
       <Navbar />
 
-      <main style={{ maxWidth: 760, margin: "0 auto", padding: "8rem 1.5rem 6rem" }}>
+      <main style={{ maxWidth: 760, margin: "0 auto", padding: "4rem 1.5rem 6rem" }}>
         <h1
           style={{
             fontFamily: "var(--fyro-font)",
